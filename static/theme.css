@@ -1,0 +1,88 @@
+/* Global Agriculture Theme */
+:root {
+  --agri-bg: #f3f7f2;
+  --agri-soft: #e9f3ea;
+  --agri-text: #142218;
+  --agri-muted: #3c5646;
+  --agri-brand: #2ea772;
+  --agri-brand-700: #1f7a52;
+  --agri-accent: #f0b429; /* amber accent */
+  --agri-card: #ffffff;
+  --agri-ring: rgba(46, 167, 114, 0.35);
+  --agri-shadow: 0 10px 30px rgba(18, 43, 33, 0.08);
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--agri-text);
+  background:
+    radial-gradient(1000px 500px at -10% -10%, var(--agri-soft), transparent 60%),
+    radial-gradient(800px 400px at 110% -10%, var(--agri-soft), transparent 55%),
+    var(--agri-bg);
+}
+
+a { color: var(--agri-brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Generic header used across internal pages */
+.agri-header,
+.wx-header, .detect-header, .prices-header, .soil-header {
+  position: sticky; top: 0; z-index: 20;
+  display: grid; grid-template-columns: 120px 1fr 120px; align-items: center;
+  padding: 12px 18px; margin: 12px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  backdrop-filter: blur(8px);
+  box-shadow: var(--agri-shadow);
+}
+.agri-header h1,
+.wx-header h1, .detect-header h1, .prices-header h1, .soil-header h1 { margin: 0; text-align: center; color: #145a32; font-weight: 800; letter-spacing: .2px; }
+.agri-header .back,
+.wx-header .back, .detect-header .back, .prices-header .back, .soil-header .back { color: var(--agri-brand); font-weight: 700; }
+
+/* Container & panels */
+.container { max-width: 1100px; margin: 0 auto; padding: 12px 18px 80px; }
+.panel { background: var(--agri-card); border: 1px solid #e6efe9; border-radius: 14px; box-shadow: var(--agri-shadow); padding: 16px 18px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 10px; font-size: 18px; color: #145a32; }
+.panel h2 i { color: var(--agri-brand); }
+
+/* Forms */
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #dfeee6; border-radius: 10px; outline: none; font-size: 14px; background: #fff; }
+input:focus, select:focus, textarea:focus { border-color: var(--agri-brand); box-shadow: 0 0 0 4px var(--agri-ring); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-3 .actions { display: flex; align-items: end; }
+@media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .grid-3 { grid-template-columns: 1fr; } }
+
+/* Buttons */
+.btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.btn.primary { background: var(--agri-brand); color: #fff; box-shadow: 0 8px 20px var(--agri-ring); }
+.btn.primary:hover { background: var(--agri-brand-700); }
+.btn.secondary { background: #e7f5ee; color: var(--agri-brand); border: 1px solid #d7eee3; }
+
+/* Tables */
+.table-wrap { overflow: auto; border: 1px solid #e6efe9; border-radius: 10px; }
+#priceTable { width: 100%; border-collapse: collapse; }
+#priceTable th, #priceTable td { padding: 10px 12px; border-bottom: 1px solid #eef3ef; text-align: left; }
+#priceTable thead th { background: #f6fbf8; color: #255f40; }
+
+/* Current weather card */
+.wx-current { display: grid; grid-template-columns: 100px 1fr; gap: 12px; align-items: center; background: #f6fbf8; border: 1px solid #e6efe9; border-radius: 12px; padding: 12px; }
+.wx-current .icon { display:grid;place-items:center; font-size: 42px; color: var(--agri-brand); }
+.wx-current .temp { font-size: 36px; font-weight: 800; color: #145a32; }
+.wx-forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 680px) { .wx-forecast { grid-template-columns: repeat(3, 1fr); } }
+
+/* Upload blocks in detect */
+.uploader .row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.uploader .file { display: inline-flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px dashed #cfe5da; background: #f6fbf8; color: #27664b; cursor: pointer; }
+.uploader .prompt { position: relative; }
+.uploader .prompt textarea { padding-right: 42px; }
+.uploader .prompt .mic { position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #dfeee6; background: #fff; color: var(--agri-brand); display: grid; place-items: center; cursor: pointer; }
+
+/* Utility */
+.result { white-space: pre-wrap; background: #111; color: #d2f0e2; border-radius: 10px; padding: 12px; }
+.back { display: inline-flex; align-items: center; gap: 8px; }

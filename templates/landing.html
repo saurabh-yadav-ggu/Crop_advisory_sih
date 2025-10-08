@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisaan Sahayak — Government of Punjab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+  <div class="page">
+    <!-- Top green header bar matching design -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-mark" aria-hidden="true">🌿</div>
+        <div class="brand-name">KRISHI <span>SAKHI</span></div>
+      </div>
+      <div class="topbar-center">
+        <h1 class="topbar-heading">Your All In One Advisory</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-wrap" title="Language">
+          <span class="flag" aria-hidden="true">🇮🇳</span>
+          <select id="languageSelect" aria-label="Choose preferred language">
+            <option value="en">English</option>
+            <option value="ml">മലയാളം</option>
+            <option value="hi">हिंदी</option>
+          </select>
+        </div>
+        <a class="btn btn-amber ghost" href="#login">Login</a>
+        <a class="btn btn-amber ghost" href="#signup">Sign Up</a>
+        <div class="profile-wrapper">
+          <button class="avatar" id="profileBtn" title="Profile" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-regular fa-user"></i>
+          </button>
+          <div class="profile-menu" id="profileMenu" role="menu" aria-hidden="true">
+            <button class="menu-item" id="openUserProfile" role="menuitem">
+              <i class="fa-solid fa-user"></i> Farmer Profile
+            </button>
+            <button class="menu-item" id="openOfficerProfile" role="menuitem">
+              <i class="fa-solid fa-id-badge"></i> Officer Profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero banner with background image and bilingual title -->
+    <section class="hero-banner" role="banner">
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <h1 class="hero-title-pa">നിങ്ങളുടെ കൃഷിയുടെ സഹായി</h1>
+        <p class="hero-title-en">Your Crop, Your Care, Our AI.</p>
+      </div>
+    </section>
+
+    <!-- Generate Report button below the image -->
+    <div style="text-align: center; margin: 18px auto 8px;">
+      <button class="sub-hero-heading">Generate Report</button>
+    </div>
+
+    <!-- Feature tiles in 2x4 grid as per design -->
+    <section id="features" class="tiles">
+      <a class="tile tile-green" href="/agri-form">
+        <div class="tile-icon"><i class="fa-solid fa-seedling"></i></div>
+        <div class="tile-title">CROP ADVICE</div>
+        <div class="tile-cta">GET ADVICE</div>
+      </a>
+
+      <a class="tile tile-amber" href="/detect">
+        <div class="tile-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="tile-title">PEST DETECTION</div>
+        <div class="tile-cta">SCAN NOW</div>
+      </a>
+
+      <a class="tile tile-blue" href="/weather">
+        <div class="tile-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+        <div class="tile-title">WEATHER ALERT</div>
+        <div class="tile-cta">CHECK WEATHER</div>
+      </a>
+
+      <a class="tile tile-brown" href="/soil">
+        <div class="tile-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <div class="tile-title">SOIL HEALTH</div>
+        <div class="tile-cta">ANALYZE SOIL</div>
+      </a>
+
+      <a class="tile tile-maroon" href="/prices">
+        <div class="tile-icon"><i class="fa-solid fa-scale-unbalanced"></i></div>
+        <div class="tile-title">VIEW PRICE</div>
+        <div class="tile-cta">CHECK PRICES</div>
+      </a>
+
+      <a class="tile tile-violet" href="#" id="openFeedback">
+        <div class="tile-icon"><i class="fa-regular fa-star"></i></div>
+        <div class="tile-title">FEEDBACK</div>
+        <div class="tile-cta">SHARE FEEDBACK</div>
+      </a>
+    </section>
+
+    <footer class="site-footer alt">
+      <div>Powered by Government of India</div>
+      <div>Contact Support: +91 1234 567 980</div>
+    </footer>
+
+    <a href="/chat" class="fab" title="Chat with AI">
+      <i class="fa-solid fa-comments"></i>
+    </a>
+    <a href="/chat?voice=1" class="fab fab-left" title="Voice Assistant">
+      <i class="fa-solid fa-microphone"></i>
+    </a>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedbackModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>{{ 'Feedback'|tr }}</h3>
+          <button class="close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="feedbackForm" class="modal-body">
+          <div class="grid-2">
+            <label>
+              <span>{{ 'Name'|tr }}</span>
+              <input type="text" name="name" placeholder="Your name">
+            </label>
+            <label>
+              <span>{{ 'Contact (Email/Phone)'|tr }}</span>
+              <input type="text" name="contact" placeholder="you@example.com or +91...">
+            </label>
+            <label class="full">
+              <span>{{ 'Subject'|tr }}</span>
+              <input type="text" name="subject" placeholder="Short summary">
+            </label>
+            <label class="full">
+              <span>{{ 'Message'|tr }}</span>
+              <div class="prompt">
+                <textarea name="message" rows="5" placeholder="Share your feedback..."></textarea>
+                <button type="button" class="mic" title="Voice input" data-mic>
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+              </div>
+            </label>
+            <label>
+              <span>{{ 'Rating'|tr }}</span>
+              <select name="rating">
+                <option value="5">Excellent</option>
+                <option value="4">Good</option>
+                <option value="3">Average</option>
+                <option value="2">Poor</option>
+                <option value="1">Very Poor</option>
+              </select>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn secondary" data-close>{{ 'Cancel'|tr }}</button>
+            <button type="submit" class="btn primary">{{ 'Submit'|tr }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- User Profile Modal -->
+    <div class="modal" id="userModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>{{ 'User Profile'|tr }}</h3>
+          <button class="close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="userForm" class="modal-body">
+          <div class="grid-2">
+            <label>
+              <span>{{ 'Full Name'|tr }}</span>
+              <input type="text" name="full_name" required placeholder="e.g., Harpreet Singh">
+            </label>
+            <label>
+              <span>{{ 'Phone'|tr }}</span>
+              <input type="tel" name="phone" required placeholder="e.g., +91 98765 43210">
+            </label>
+            <label>
+              <span>{{ 'District'|tr }}</span>
+              <input type="text" name="district" placeholder="e.g., Ludhiana">
+            </label>
+            <label>
+              <span>{{ 'Village'|tr }}</span>
+              <input type="text" name="village" placeholder="e.g., Machhiwara">
+            </label>
+            <label>
+              <span>{{ 'Primary Crop'|tr }}</span>
+              <input type="text" name="crop" placeholder="e.g., Wheat">
+            </label>
+            <label>
+              <span>{{ 'Land Area (acre)'|tr }}</span>
+              <input type="number" step="0.01" name="area" placeholder="e.g., 5.0">
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn secondary" data-close>{{ 'Cancel'|tr }}</button>
+            <button type="submit" class="btn primary">{{ 'Save'|tr }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Officer Profile Modal -->
+    <div class="modal" id="officerModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>{{ 'Officer Profile'|tr }}</h3>
+          <button class="close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="officerForm" class="modal-body">
+          <div class="grid-2">
+            <label>
+              <span>{{ 'Officer Name'|tr }}</span>
+              <input type="text" name="officer_name" required placeholder="e.g., Rajdeep Kaur">
+            </label>
+            <label>
+              <span>{{ 'Designation'|tr }}</span>
+              <input type="text" name="designation" required placeholder="e.g., Agriculture Officer">
+            </label>
+            <label>
+              <span>{{ 'Office / Block'|tr }}</span>
+              <input type="text" name="office" placeholder="e.g., Block A, Patiala">
+            </label>
+            <label>
+              <span>{{ 'Contact Email'|tr }}</span>
+              <input type="email" name="email" placeholder="e.g., officer@example.com">
+            </label>
+            <label>
+              <span>Phone</span>
+              <input type="tel" name="phone" required placeholder="e.g., +91 98xxxxxxx">
+            </label>
+            <label>
+              <span>{{ 'Jurisdiction'|tr }}</span>
+              <input type="text" name="jurisdiction" placeholder="e.g., Patiala District">
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn secondary" data-close>Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='landing.js') }}"></script>
+</body>
+</html>

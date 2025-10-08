@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ 'Pest & Disease Detection — Kisaan Sahayak'|tr }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='detect.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="logo-mark" aria-hidden="true">🌿</div>
+      <div class="brand-name">KRISHI <span>SAKHI</span></div>
+    </div>
+    <div class="topbar-center">
+      <h1 class="topbar-heading">{{ 'Pest & Disease Detection'|tr }}</h1>
+    </div>
+    <div class="topbar-right">
+      <a href="/" class="btn btn-amber ghost">{{ 'Home'|tr }}</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2><i class="fa-solid fa-bug"></i> {{ 'Pest Info'|tr }}</h2>
+      <form class="uploader" id="pestForm">
+        <div class="row">
+          <label class="file">
+            <input type="file" accept="image/*" name="file" required>
+            <span><i class="fa-solid fa-image"></i> {{ 'Choose image'|tr }}</span>
+          </label>
+          <div class="prompt">
+            <textarea name="prompt" rows="2" placeholder="{{ 'Describe the pest symptoms or context (optional)'|tr }}"></textarea>
+            <button type="button" class="mic" title="{{ 'Voice input'|tr }}" data-mic>
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">{{ 'Analyze Pest'|tr }}</button>
+        </div>
+      </form>
+      <pre id="pestResult" class="result" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel">
+      <h2><i class="fa-solid fa-stethoscope"></i> {{ 'Disease Detection'|tr }}</h2>
+      <form class="uploader" id="diseaseForm">
+        <div class="row">
+          <label class="file">
+            <input type="file" accept="image/*" name="file" required>
+            <span><i class="fa-solid fa-image"></i> Choose image</span>
+          </label>
+          <div class="prompt">
+            <textarea name="prompt" rows="2" placeholder="{{ 'Add any details like crop, part affected, duration (optional)'|tr }}"></textarea>
+            <button type="button" class="mic" title="Voice input" data-mic>
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">{{ 'Detect Disease'|tr }}</button>
+        </div>
+      </form>
+      <pre id="diseaseResult" class="result" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='detect.js') }}"></script>
+</body>
+</html>

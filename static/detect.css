@@ -1,0 +1,23 @@
+:root { --bg:#f2f8f4; --card:#fff; --text:#0e1a14; --muted:#3a4a42; --brand:#2ea772; --brand-700:#23875c; --ring:rgba(46,167,114,.35); --border:#e7efe9; }
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg)}
+.detect-header{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.detect-header h1{margin:0;text-align:center;font-size:20px}
+.detect-header .back{color:var(--brand);text-decoration:none;font-weight:600}
+.container{max-width:1100px;margin:18px auto 100px;padding:0 16px;display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 30px rgba(18,43,33,.08);padding:16px}
+.panel h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.uploader .row{display:grid;grid-template-columns:260px 1fr;gap:12px}
+@media(max-width:760px){.uploader .row{grid-template-columns:1fr}}
+.file{display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:1px dashed var(--border);border-radius:12px;padding:12px 14px;color:var(--muted)}
+.file input{display:none}
+.prompt{position:relative}
+.prompt textarea{width:100%;padding:10px 42px 10px 12px;border:1px solid #dfeee6;border-radius:10px;outline:none}
+.prompt textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
+.mic{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:8px;border:1px solid #dfeee6;background:#fff;color:var(--brand);display:grid;place-items:center;cursor:pointer}
+.mic.listening{background:#e7f5ee;border-color:var(--brand);}
+.actions{margin-top:10px;display:flex;justify-content:flex-end}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px var(--ring)}
+.btn.primary:hover{background:var(--brand-700)}
+.result{background:#fafdfb;border:1px dashed var(--border);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;min-height:48px}

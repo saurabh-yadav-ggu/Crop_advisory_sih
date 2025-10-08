@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather — Kisaan Sahayak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="logo-mark" aria-hidden="true">🌿</div>
+      <div class="brand-name">KRISHI <span>SAKHI</span></div>
+    </div>
+    <div class="topbar-center">
+      <h1 class="topbar-heading">Weather Forecast</h1>
+    </div>
+    <div class="topbar-right">
+      <a href="/" class="btn btn-amber ghost">Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2><i class="fa-solid fa-cloud-sun"></i> Check Weather</h2>
+      <form id="wxForm" class="grid-3">
+        <label>
+          <span>Location</span>
+          <input type="text" name="location" placeholder="e.g., Ludhiana, Punjab" value="Ludhiana, Punjab">
+        </label>
+        <label>
+          <span>Units</span>
+          <select name="unit">
+            <option value="metric">Metric (°C, km/h)</option>
+            <option value="imperial">Imperial (°F, mph)</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Get Weather</button>
+        </div>
+      </form>
+
+      <div id="wxCurrent" class="wx-current">
+        <div class="icon"><i id="wxIcon" class="fa-solid fa-cloud-sun"></i></div>
+        <div class="details">
+          <div class="temp"><span id="wxTemp">—</span><small id="wxUnit">°C</small></div>
+          <div class="meta">
+            <span id="wxCond">—</span>
+            <span>Feels like <strong id="wxFeels">—</strong></span>
+            <span>Humidity <strong id="wxHum">—%</strong></span>
+            <span>Wind <strong id="wxWind">— km/h</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="wxForecast" class="wx-forecast"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='weather.js') }}"></script>
+</body>
+</html>

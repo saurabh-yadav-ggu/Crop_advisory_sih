@@ -1,0 +1,92 @@
+:root {
+  /* Map chat variables to landing theme */
+  --text-color: #0e1a14;
+  --text-color-secondary: #3a4a42;
+  --accent-color: #2ea772;
+  --header-bg: rgba(255,255,255,0.85);
+  --header-text: #0e1a14;
+}
+
+/* Apply landing background to chat pages */
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(1200px 600px at -10% -10%, #e8f3ec, transparent 60%),
+              radial-gradient(800px 400px at 110% -10%, #e8f3ec, transparent 55%),
+              #f2f8f4 !important;
+  color: var(--text-color);
+}
+
+/* Header glass look like landing */
+.main-header {
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.72)) !important;
+  color: var(--header-text) !important;
+  box-shadow: 0 10px 30px rgba(18, 43, 33, 0.08) !important;
+  backdrop-filter: blur(10px);
+}
+.main-header h1 { color: var(--header-text) !important; }
+.header-left span { color: var(--header-text) !important; }
+
+/* Chat container on light card */
+.chat-container {
+  background: transparent !important;
+}
+
+/* Chat messages on light theme */
+/* Ensure inner bubble color is light and readable */
+.bot-message .message-content {
+  background: #ffffff !important;
+  border: 1px solid #ecf3ef !important;
+  box-shadow: 0 8px 20px rgba(31, 77, 58, 0.06) !important;
+  color: var(--text-color) !important;
+}
+.user-message .message-content {
+  background: #eaf7f1 !important;
+  color: #0e1a14 !important;
+  border: 1px solid #d7eee3 !important;
+}
+
+/* Chat header actions */
+.chat-actions {
+  background: rgba(255,255,255,0.7) !important;
+  border: 1px solid #ecf3ef !important;
+  backdrop-filter: blur(6px);
+}
+.action-button {
+  background: #e7f5ee !important;
+  border: 1px solid #d7eee3 !important;
+  color: var(--accent-color) !important;
+}
+.action-button:hover { background: #daf1e7 !important; }
+
+/* Input area styling to match landing */
+.input-container {
+  display: flex;
+  gap: 8px;
+  background: #ffffff !important;
+  border: 1px solid #ecf3ef !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 20px rgba(31, 77, 58, 0.06);
+}
+.icon-button {
+  background: #e7f5ee !important;
+  color: var(--accent-color) !important;
+  border: 1px solid #d7eee3 !important;
+  border-radius: 10px !important;
+}
+.icon-button:hover { background: #daf1e7 !important; }
+
+/* Side menu light tweaks */
+.side-menu {
+  background: #ffffff !important;
+  border-right: 1px solid #ecf3ef !important;
+}
+.nav-item { color: #3a4a42 !important; }
+.nav-item:hover, .nav-item.active { color: #0e1a14 !important; background: #eaf7f1 !important; }
+
+/* Profile panel light */
+.profile-panel { background: #ffffff !important; color: #0e1a14 !important; }
+.profile-header { background: #f6fbf8 !important; border-bottom: 1px solid #ecf3ef !important; }
+.profile-toggle { border-color: #dfeee6 !important; color: #0e1a14 !important; }
+
+/* Scrollbar subtle */
+.chat-messages::-webkit-scrollbar-thumb { background: #cfe6da !important; }

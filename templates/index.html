@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation & Disease Detection</title>
+    <!-- Landing theme and chat overrides -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chat-styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chat-theme.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Side Menu -->
+        <div class="side-menu">
+            <button id="menu-toggle" class="menu-toggle" title="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="menu-content">
+                <div class="menu-header">
+                    <h3>Menu</h3>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-comment"></i>
+                        <span>Chat</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <span class="menu-toggle-mobile">
+                        <i class="fas fa-bars"></i>
+                    </span>
+                    <span>{{ 'Government of Punjab'|tr }}</span>
+                </div>
+                <div class="header-center">
+                    <h1>{{ 'Crop Recommendation Advisory Bot and Disease Detection'|tr }}</h1>
+                </div>
+                <div class="header-right">
+                    <button id="profile-toggle" class="profile-toggle">
+                        <img src="https://ui-avatars.com/api/?name=User&background=10a37f&color=fff" alt="User" class="profile-avatar">
+                        <span>{{ 'User'|tr }}</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>{{ 'AI Assistant'|tr }}</h2>
+                    <div class="chat-actions">
+                        <button id="clear-chat" class="action-button" title="{{ 'Clear chat'|tr }}">
+                            <i class="fas fa-trash-alt"></i> {{ 'Clear Chat'|tr }}
+                        </button>
+                        <button id="new-chat" class="action-button" title="{{ 'New chat'|tr }}">
+                            <i class="fas fa-plus"></i> {{ 'New Chat'|tr }}
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages will be added here dynamically -->
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-container">
+                    <div class="input-buttons">
+                        <div class="file-input-container">
+                            <button id="image-upload" class="icon-button" title="{{ 'Upload image'|tr }}">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            <input type="file" id="file-input" class="file-input" accept="image/*">
+                        </div>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <textarea id="user-input" placeholder="{{ 'Type your message...'|tr }}" rows="1"></textarea>
+                    </div>
+                    
+                    <div class="input-buttons">
+                        <button id="voice-button" class="icon-button" title="{{ 'Voice input'|tr }}">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="send-button" class="icon-button" title="{{ 'Send message'|tr }}">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+            </div> <!-- Close chat-container -->
+            
+            <!-- Profile Panel -->
+            <div class="profile-panel">
+                <div class="profile-header">
+                    <h3>User Profile</h3>
+                    <button class="close-panel">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-info">
+                        <div class="profile-avatar-large">
+                            <img src="https://ui-avatars.com/api/?name=User&background=10a37f&color=fff&size=128" alt="User">
+                            <button class="edit-avatar">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <h3>User Name</h3>
+                        <p class="user-email">user@example.com</p>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <span>Full Name</span>
+                                <p>John Doe</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span>Phone</span>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span>Location</span>
+                                <p>Punjab, India</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- Close main-content -->
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

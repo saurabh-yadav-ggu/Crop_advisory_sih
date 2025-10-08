@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agricultural Information Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    body { font-family: Inter, Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 16px; background: #f5f7fa; }
+    .form-container { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    h1 { color: #2c5530; text-align: center; margin: 0 0 16px; font-size: 22px; }
+    p.sub { color: #4c5a67; text-align: center; margin: 0 0 24px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #2a3340; }
+    input, select { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 15px; box-sizing: border-box; background: #fff; }
+    input:focus, select:focus { border-color: #10a37f; outline: none; box-shadow: 0 0 0 3px rgba(16,163,127,0.15); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .submit-btn { background: #10a37f; color: #fff; padding: 12px 16px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 10px; }
+    .submit-btn:hover { background: #0e8f6f; }
+    .back { display: inline-flex; align-items: center; gap: 8px; color: #2a3340; text-decoration: none; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <a href="/" class="back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  <div class="form-container">
+    <h1>Agricultural Information Form</h1>
+    <p class="sub">Fill this to personalize your crop advisory</p>
+
+    <form id="agriForm">
+      <div class="row">
+        <div class="form-group">
+          <label for="field-size">Field Size (acres)</label>
+          <input type="number" id="field-size" name="field_size" step="0.1" min="0" required>
+        </div>
+        <div class="form-group">
+          <label for="soil-type">Soil Type</label>
+          <select id="soil-type" name="soil_type" required>
+            <option value="">Select Soil Type</option>
+            <option value="clay">Clay</option>
+            <option value="sandy">Sandy</option>
+            <option value="loamy">Loamy</option>
+            <option value="silt">Silt</option>
+            <option value="peaty">Peaty</option>
+            <option value="chalky">Chalky</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="location">Location (District/State)</label>
+          <input type="text" id="location" name="location" placeholder="e.g., Ludhiana, Punjab" required>
+        </div>
+        <div class="form-group">
+          <!-- spacer to keep grid balanced -->
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="water-sources">Water Source</label>
+          <select id="water-sources" name="water_sources" required>
+            <option value="">Select Water Source</option>
+            <option value="borewell">Borewell</option>
+            <option value="canal">Canal</option>
+            <option value="river">River</option>
+            <option value="pond">Pond</option>
+            <option value="rainwater">Rainwater</option>
+            <option value="tube-well">Tube Well</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="season">Season</label>
+          <select id="season" name="season" required>
+            <option value="">Select Season</option>
+            <option value="rabi">Rabi</option>
+            <option value="kharif">Kharif</option>
+            <option value="zaid">Zaid</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="farming-type">Farming Type</label>
+          <select id="farming-type" name="farming_type" required>
+            <option value="">Select Farming Type</option>
+            <option value="organic">Organic</option>
+            <option value="chemical">Chemical</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="irrigation">Irrigation Frequency</label>
+          <select id="irrigation" name="irrigation" required>
+            <option value="">Select Irrigation Frequency</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Agricultural Information</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='agri_form.js') }}"></script>
+</body>
+</html>
